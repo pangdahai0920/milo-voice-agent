@@ -1,5 +1,5 @@
 /**
- * Daisy - Landing Page Interactive Script (Apple Fluid Interfaces Edition)
+ * Milo - Landing Page Interactive Script (Apple Fluid Interfaces Edition)
  */
 
 // 1. Spring Physics Solver (Distilled from WWDC 2018 / Designing Fluid Interfaces)
@@ -38,8 +38,8 @@ class Spring2D {
   }
 }
 
-// 2. Daisy Interactive Orb Engine with Spring transitions & Drag-to-Throw Snapping
-class DaisyOrb {
+// 2. Milo Interactive Orb Engine with Spring transitions & Drag-to-Throw Snapping
+class MiloOrb {
   constructor(canvasId, size, initialState = 'idle') {
     this.canvas = document.getElementById(canvasId);
     if (!this.canvas) return;
@@ -481,7 +481,7 @@ const scenarios = {
   },
   pdf: {
     prompt: "“在合同的‘签名处’填入我的名字，生成新 PDF”",
-    reply: "好的，正在使用 PyMuPDF 进行 PDF 文本搜索定位...已在第 4 页、第 12 页的 [签名处] 锚点右侧填入文本 'Daisy User'，字号自适应为 10.5，新文件已保存至桌面 contract_signed.pdf。",
+    reply: "好的，正在使用 PyMuPDF 进行 PDF 文本搜索定位...已在第 4 页、第 12 页的 [签名处] 锚点右侧填入文本 'Milo User'，字号自适应为 10.5，新文件已保存至桌面 contract_signed.pdf。",
     action: (elements) => {
       elements.splitScreenMock.innerHTML = `
         <div class="mock-app mock-chrome visible" style="width: 100%; height: 100%;">
@@ -493,7 +493,7 @@ const scenarios = {
               <div style="height: 4px; background: #e2e8f0; width: 90%; margin-bottom: 6px;"></div>
               <div style="height: 4px; background: #e2e8f0; width: 55%; margin-bottom: 24px;"></div>
               <div style="position: absolute; bottom: 30px; right: 20px; border: 1px dashed #6C6EF5; padding: 4px 8px; font-family: sans-serif; font-size: 9px;">
-                甲方签名: <span style="font-weight: bold; color: #6C6EF5; font-style: italic;">Daisy User</span>
+                甲方签名: <span style="font-weight: bold; color: #6C6EF5; font-style: italic;">Milo User</span>
               </div>
             </div>
           </div>
@@ -522,9 +522,9 @@ const scenarios = {
 // 4. Page Controller
 document.addEventListener('DOMContentLoaded', () => {
   // Instantiate Orbs with smooth spring states
-  const navOrb = new DaisyOrb('logoOrbCanvas', 24, 'idle');
-  const heroOrb = new DaisyOrb('heroOrbCanvas', 150, 'idle');
-  const simOrb = new DaisyOrb('simOrbCanvas', 44, 'idle');
+  const navOrb = new MiloOrb('logoOrbCanvas', 24, 'idle');
+  const heroOrb = new MiloOrb('heroOrbCanvas', 150, 'idle');
+  const simOrb = new MiloOrb('simOrbCanvas', 44, 'idle');
 
   // Hero Orb State tag interactions
   const orbStateTag = document.getElementById('orbStateTag');
@@ -661,7 +661,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (dmgDownloadBtn) {
     dmgDownloadBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      alert('Daisy v2.1.5 macOS arm64 预览版已在本地就绪。本网站正式环境部署完成后，即可一键下载！');
+      alert('Milo v2.1.5 macOS arm64 预览版已在本地就绪。本网站正式环境部署完成后，即可一键下载！');
     });
   }
 });

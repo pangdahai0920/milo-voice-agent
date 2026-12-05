@@ -1,6 +1,6 @@
-# Daisy Windows ARM64 移植说明
+# Milo Windows ARM64 移植说明
 
-本文档描述 Daisy 2.1.5 在 Windows 11 ARM64 上的移植状态、构建流程、已知限制以及与 macOS 版本的功能差异。
+本文档描述 Milo 2.1.5 在 Windows 11 ARM64 上的移植状态、构建流程、已知限制以及与 macOS 版本的功能差异。
 
 ## 状态总览
 
@@ -14,25 +14,25 @@
 
 ## 工作目录与复制规则
 
-- **原项目（只读）**：`/Volumes/外接盘/Daisy_2.0付费版本`（共享目录，禁止改动）
-- **Windows 移植工作副本**：`/Volumes/外接盘/Daisy-windows`（外接盘，非系统盘）
+- **原项目（只读）**：`/Volumes/外接盘/Milo_2.0付费版本`（共享目录，禁止改动）
+- **Windows 移植工作副本**：`/Volumes/外接盘/Milo-windows`（外接盘，非系统盘）
 - 复制时已排除：`node_modules` / `dist` / `releases` / `daise.env` / `env.js` / `*.bak` / `settings-*.js` / 所有 Mach-O 二进制 / `*.dylib`。
 - 已保留全部未提交改动（45 modified + 22 untracked），仅删去违禁文件。
 
 ## 在 Windows VM 里准备环境
 
-> 因为 `C:\work\Daisy-windows` 在 Windows 虚拟磁盘上，而虚拟磁盘镜像本身存放在 Mac 外接盘，所以代码、`node_modules`、构建产物都不会占用 Mac 内置系统盘。
+> 因为 `C:\work\Milo-windows` 在 Windows 虚拟磁盘上，而虚拟磁盘镜像本身存放在 Mac 外接盘，所以代码、`node_modules`、构建产物都不会占用 Mac 内置系统盘。
 
 1. 启动 Win11 ARM64 UTM 虚拟机。
 2. 安装 Node.js LTS ARM64：https://nodejs.org/（选 "Windows ARM64" 安装包）。
-3. 通过 SPICE webdavd 把外接盘共享进 VM，或直接把 `Daisy-windows/` 整树复制到 VM 的 `C:\work\Daisy-windows\`：
+3. 通过 SPICE webdavd 把外接盘共享进 VM，或直接把 `Milo-windows/` 整树复制到 VM 的 `C:\work\Milo-windows\`：
    ```powershell
    New-Item -ItemType Directory -Force C:\work | Out-Null
-   robocopy "\\spice-webdavd\DavWWWRoot\Daisy-windows" "C:\work\Daisy-windows" /E /COPY:DAT
+   robocopy "\\spice-webdavd\DavWWWRoot\Milo-windows" "C:\work\Milo-windows" /E /COPY:DAT
    ```
 4. 进入项目目录：
    ```powershell
-   Set-Location C:\work\Daisy-windows
+   Set-Location C:\work\Milo-windows
    Test-Path package.json
    git status --short
    ```
@@ -42,11 +42,11 @@
 复制模板并填入真实值（**禁止从 macOS 的 `daise.env` 或 `env.js` 复制密钥**）：
 
 ```powershell
-Copy-Item daisy.env.windows.example daisy.env
-notepad daisy.env
+Copy-Item milo.env.windows.example milo.env
+notepad milo.env
 ```
 
-需要填写的变量（参见 `daisy.env.windows.example` 的注释）：
+需要填写的变量（参见 `milo.env.windows.example` 的注释）：
 - `VOLCENGINE_APP_ID` / `VOLCENGINE_ACCESS_TOKEN` — 火山引擎 ASR
 - `DEEPSEEK_API_KEY` — DeepSeek LLM
 
@@ -56,14 +56,14 @@ notepad daisy.env
 npm ci                # 安装依赖（含 patch-package 补丁）
 npm run build         # tsc + vite settings + copy-renderer；build:native 在 win 上跳过
 npm run start         # 启动 Electron 调试运行
-npm run dist:win      # 生成 NSIS 安装包：releases\win-arm64\Daisy Setup 2.1.5.exe
+npm run dist:win      # 生成 NSIS 安装包：releases\win-arm64\Milo Setup 2.1.5.exe
 ```
 
 `dist:win` 脚本展开：`npm run build && electron-builder --win --arm64`
 
 安装包绝对路径（VM 内）：
 ```
-C:\work\Daisy-windows\releases\win-arm64\Daisy Setup 2.1.5.exe
+C:\work\Milo-windows\releases\win-arm64\Milo Setup 2.1.5.exe
 ```
 
 ## 内置二进制（Windows x64，靠 Win11 ARM64 x64 模拟运行）
@@ -90,13 +90,13 @@ Invoke-WebRequest -Uri "https://huggingface.co/ggerganov/whisper.cpp/resolve/mai
 1. **依赖与类型**：`npm ci` 无报错；`npx tsc --noEmit` 0 错误。
 2. **构建**：`npm run build` 产出 `dist/main/`、`dist/renderer/`、`dist/renderer-settings/`。
 3. **启动**：`npm run start` 打开主进程；悬浮球出现在屏幕顶部居中。
-4. **设置页**：托盘右键 → "打开 Daisy 设置"；设置窗口可正常打开/关闭/最小化。
+4. **设置页**：托盘右键 → "打开 Milo 设置"；设置窗口可正常打开/关闭/最小化。
 5. **全局快捷键**：按住默认键（`RightOption` 或自定义 `RightAlt`）说话，松手发送；状态机 idle→listening→thinking→speaking→idle 正常流转。
 6. **麦克风**：Windows 弹出"允许应用访问麦克风"对话框，允许后音频采集正常。
 7. **ASR**：对着麦克风说中文，悬浮球进入 thinking，最终显示转写文本。
 8. **TTS**：Edge TTS 流式朗读，"阅后即焚"清理临时音频。
-9. **唤醒词**：喊"嘿 Daisy"触发唤醒；如未配置 `WAKE_WORD_ENABLED=false` 则跳过。
-10. **打包**：`npm run dist:win` 产出 `releases\win-arm64\Daisy Setup 2.1.5.exe`。
+9. **唤醒词**：喊"嘿 Milo"触发唤醒；如未配置 `WAKE_WORD_ENABLED=false` 则跳过。
+10. **打包**：`npm run dist:win` 产出 `releases\win-arm64\Milo Setup 2.1.5.exe`。
 11. **安装/启动/卸载**：在干净用户账户下安装 NSIS exe → 启动 → 配置 env → 跑一次完整语音循环 → 控制面板卸载。
 
 ## 平台适配总览（按 brief 要求的 4 列格式）
@@ -108,7 +108,7 @@ Invoke-WebRequest -Uri "https://huggingface.co/ggerganov/whisper.cpp/resolve/mai
 | **clean** | `rm -rf` | `scripts/clean.cjs` 用 `fs.rmSync` | ✅ | `npm run clean` 在 Windows 上无错删除 |
 | **build.win 配置** | 缺失 | 新增 `win` + `nsis` 块（`arm64`，未签名） | ✅ | `npm run dist:win` 产出 NSIS exe |
 | **dist:win 脚本** | 缺失 | `npm run build && electron-builder --win --arm64` | ✅ | `npm run dist:win` |
-| **daisy-window-selector.node** | Obj-C++ N-API addon（CGWindowListCopyWindowInfo / NSWindow.setLevel:NSScreenSaverWindowLevel+1） | 跳过；`macosOverlay.ts` 已在非 darwin 早返回；orb 靠 `setAlwaysOnTop(true,"screen-saver")` + `skipTaskbar` | ✅（受限） | 浮窗在普通窗口和最大化窗口上置顶；独占全屏游戏上可能不显示（已知限制） |
+| **milo-window-selector.node** | Obj-C++ N-API addon（CGWindowListCopyWindowInfo / NSWindow.setLevel:NSScreenSaverWindowLevel+1） | 跳过；`macosOverlay.ts` 已在非 darwin 早返回；orb 靠 `setAlwaysOnTop(true,"screen-saver")` + `skipTaskbar` | ✅（受限） | 浮窗在普通窗口和最大化窗口上置顶；独占全屏游戏上可能不显示（已知限制） |
 | **macos.ts 35 工具** | AppleScript / `osascript` / `open` / `pkill` / `screencapture` / `sips` / `textutil` / `afplay` / `defaults read` / `nohup` | `src/main/control/windows.ts` 用 PowerShell `-EncodedCommand`（避免引号陷阱）+ `Start-Process` / `Stop-Process` / `taskkill` / `keybd_event` / `System.Drawing.Bitmap.CopyFromScreen` / Electron `Notification` | ✅（核心 14 工具） | `scripts/self-test.js` 逐工具调用；用户口令"打开记事本"/"5 分钟后提醒我" |
 | **deepseek.ts 工具分发** | `require("../control/macos")` 直连 | `require("../control/platform")` 平台分发（4 处调用点改完） | ✅ | `tsc --noEmit` 通过 |
 | **router.ts 本地命令** | `APP_DIRS=["/Applications",...]` + `osascript` 音量/媒体键/DND/minimize/split + `SwitchAudioSource` + `pmset` | `APP_DIRS` 平台条件化（Program Files / Start Menu） + `Start-Process` / `taskkill` / `keybd_event` VK_VOLUME_* / VK_MEDIA_* / VK_MEDIA_PLAY_PAUSE；DND/minimize/split/switchAudio 在非 darwin 返回 `{handled:false}` 让 LLM 兜底 | ✅（部分 stub） | "打开 chrome" / "关闭 notepad" / "音量调大" |
@@ -213,20 +213,20 @@ Invoke-WebRequest -Uri "https://huggingface.co/ggerganov/whisper.cpp/resolve/mai
 
 - `assets/bin/whisper-cli`（Mach-O，已由 .exe 替代）
 - `assets/bin/yt-dlp`（Mach-O，已由 .exe 替代）
-- `assets/bin/daisy-window-selector`（Mach-O，win 上不用）
-- `assets/bin/daisy-window-selector.node`（Mach-O，win 上不用）
+- `assets/bin/milo-window-selector`（Mach-O，win 上不用）
+- `assets/bin/milo-window-selector.node`（Mach-O，win 上不用）
 - `assets/lib/*.dylib`（已由 .dll 替代）
 
 ## 可运行命令（在 Windows VM 内）
 
 ```powershell
-Set-Location C:\work\Daisy-windows
+Set-Location C:\work\Milo-windows
 npm ci
 npm run build
 npm run start                 # 开发启动
 npm run dist:win              # 打 NSIS 安装包
 # 安装包路径：
-# C:\work\Daisy-windows\releases\win-arm64\Daisy Setup 2.1.5.exe
+# C:\work\Milo-windows\releases\win-arm64\Milo Setup 2.1.5.exe
 ```
 
 ## 未解决问题及阻塞原因

@@ -4,13 +4,13 @@
 # 切换到脚本所在目录
 cd "$(dirname "$0")"
 
-APP="/Applications/Daisy.app"
-[ -d "$APP" ] || APP="$HOME/Applications/Daisy.app"
+APP="/Applications/Milo.app"
+[ -d "$APP" ] || APP="$HOME/Applications/Milo.app"
 
 if [ ! -d "$APP" ]; then
   echo "============================================="
-  echo "错误: 未找到 Daisy.app。"
-  echo "请先将「Daisy」应用拖到「应用程序」文件夹中，再运行此修复脚本。"
+  echo "错误: 未找到 Milo.app。"
+  echo "请先将「Milo」应用拖到「应用程序」文件夹中，再运行此修复脚本。"
   echo "============================================="
   echo "按回车键关闭窗口..."
   read
@@ -18,7 +18,7 @@ if [ ! -d "$APP" ]; then
 fi
 
 echo "============================================="
-echo "正在为您修复 Daisy.app..."
+echo "正在为您修复 Milo.app..."
 echo "正在清除隔离属性..."
 
 # 尝试直接清除隔离标记
@@ -39,7 +39,7 @@ if xattr "$APP" 2>/dev/null | grep -q "com.apple.quarantine"; then
   echo "============================================="
 else
   echo "============================================="
-  echo "修复完成！正在为您启动 Daisy..."
+  echo "修复完成！正在为您启动 Milo..."
   echo "============================================="
   open "$APP"
 fi

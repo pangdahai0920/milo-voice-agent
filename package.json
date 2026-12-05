@@ -1,8 +1,8 @@
 {
-  "name": "Daisy",
-  "version": "1.6.0",
-  "description": "Daisy: AI voice assistant for macOS & Windows",
-  "author": "Daisy",
+  "name": "Milo",
+  "version": "1.0.0",
+  "description": "Milo: AI voice assistant for macOS & Windows",
+  "author": "Milo",
   "main": "dist/main/index.js",
   "scripts": {
     "build": "npm run build:native && tsc && npm run copy-renderer && npm run build:settings",
@@ -53,8 +53,13 @@
     "ws": "^8.21.0"
   },
   "build": {
-    "appId": "com.daisy.app",
-    "productName": "Daisy",
+    "appId": "com.milo.app",
+    "productName": "Milo",
+    "publish": {
+      "provider": "github",
+      "owner": "pangdahai0920",
+      "repo": "milo-voice-agent"
+    },
     "directories": {
       "output": "releases"
     },
@@ -66,10 +71,10 @@
       "!.env.*",
       "!**/.env",
       "!**/.env.*",
-      "!daisy.env",
-      "!daisy.env.*",
-      "!**/daisy.env",
-      "!**/daisy.env.*",
+      "!milo.env",
+      "!milo.env.*",
+      "!**/milo.env",
+      "!**/milo.env.*",
       "!**/node-global-key-listener/bin/**"
     ],
     "afterPack": "scripts/after-pack-sign.cjs",
@@ -131,7 +136,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Daisy"
+      "shortcutName": "Milo"
     }
   }
 }

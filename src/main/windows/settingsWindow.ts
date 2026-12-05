@@ -23,7 +23,7 @@ export function createSettingsWindow(show = true): BrowserWindow {
     minWidth: 900,
     minHeight: 600,
     frame: true,
-    title: "Daisy 设置",
+    title: "Milo 设置",
     resizable: true,
     backgroundColor: "#eef2fa",
     // hiddenInset + trafficLightPosition are macOS-only. On Windows, fall back

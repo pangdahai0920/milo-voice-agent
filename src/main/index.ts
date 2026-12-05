@@ -42,7 +42,7 @@ import { log, logDebug, logError } from "./utils/logger";
   // Windows: no PATH manipulation needed; bundled binaries resolve via getBundledBin.
 }
 
-// Daisy's short TTS clips are UI feedback, not media playback. Chromium would
+// Milo's short TTS clips are UI feedback, not media playback. Chromium would
 // otherwise publish every <audio> element to Windows System Media Transport
 // Controls, which makes Windows show the media-player flyout for each reply.
 // These switches must be registered before Electron is ready.
@@ -145,7 +145,7 @@ let runtimeStarted = false;
 let ipcHandlersRegistered = false;
 const WINDOWS_INITIAL_SETUP_MARKER = "windows-initial-setup-shown-1.6.0";
 
-// Windows customers commonly launch Daisy again from the Start menu when the
+// Windows customers commonly launch Milo again from the Start menu when the
 // first launch is still in the background.  Without a single-instance lock
 // that second launch exits silently, which looks exactly like a broken
 // installation.  Always bring the existing UI forward instead.
@@ -175,13 +175,13 @@ app.whenReady().then(() => {
       {
         label: app.name,
         submenu: [
-          { role: "about", label: "关于 Daisy" },
+          { role: "about", label: "关于 Milo" },
           { type: "separator" },
-          { role: "hide", label: "隐藏 Daisy" },
+          { role: "hide", label: "隐藏 Milo" },
           { role: "hideOthers", label: "隐藏其他" },
           { role: "unhide", label: "显示全部" },
           { type: "separator" },
-          { role: "quit", label: "退出 Daisy" }
+          { role: "quit", label: "退出 Milo" }
         ]
       },
       {
@@ -205,7 +205,7 @@ app.whenReady().then(() => {
   }
   startTTSCleanup();
   // On macOS, overlays must be born as UIElement windows in order to join a
-  // different application's fullscreen Space. Daisy returns to regular mode
+  // different application's fullscreen Space. Milo returns to regular mode
   // immediately after these hidden windows have been created.
   if (process.platform === "darwin") {
     app.setActivationPolicy("accessory");
@@ -222,19 +222,19 @@ app.whenReady().then(() => {
 
   // A development launch needs a visible entry point.  The normal customer
   // build intentionally starts in the background, while the separately
-  // installed "Daisy Dev.app" should immediately show the settings window.
-  const isDaisyDevBundle = process.platform === "darwin"
-    && app.getPath("exe").includes("/Daisy Dev.app/");
-  if (!app.isPackaged || isDaisyDevBundle) {
+  // installed "Milo Dev.app" should immediately show the settings window.
+  const isMiloDevBundle = process.platform === "darwin"
+    && app.getPath("exe").includes("/Milo Dev.app/");
+  if (!app.isPackaged || isMiloDevBundle) {
     createSettingsWindow();
   }
 
   // A global key listener cannot receive keyboard events on macOS until the
   // user grants Accessibility access. Request the microphone through macOS
   // and then take first-time customers directly to the matching settings pane.
-  // Do not run this in Daisy Dev: its separate ad-hoc identity would create
+  // Do not run this in Milo Dev: its separate ad-hoc identity would create
   // unnecessary permission prompts during development.
-  if (app.isPackaged && !isDaisyDevBundle) {
+  if (app.isPackaged && !isMiloDevBundle) {
     requestInitialMacPermissions();
   }
 }).catch((error) => {
@@ -242,7 +242,7 @@ app.whenReady().then(() => {
   // retained for support, while the dialog gives the customer an immediate,
   // human-visible failure signal.
   logError("Fatal startup error", error);
-  dialog.showErrorBox("Daisy 启动失败", "Daisy 未能正常启动。请重启程序；如果问题持续，请将日志发送给客服。\n\n日志位置：%APPDATA%\\Daisy\\logs");
+  dialog.showErrorBox("Milo 启动失败", "Milo 未能正常启动。请重启程序；如果问题持续，请将日志发送给客服。\n\n日志位置：%APPDATA%\\Milo\\logs");
 });
 
 app.on("window-all-closed", () => {
@@ -324,7 +324,7 @@ function startRuntime(openSettingsAfterStart = false): void {
   logMemStep("10_after_loadHistory");
   log("Initialization complete");
 
-  if (process.env.DAISY_LOG_METRICS === "1") {
+  if (process.env.MILO_LOG_METRICS === "1") {
     setInterval(() => {
       const list = getDetailedProcessMetrics();
       const str = list.map(item => `PID ${item.pid} [${item.role}]: CPU=${item.cpuPercent.toFixed(2)}%`).join(" | ");
@@ -332,9 +332,9 @@ function startRuntime(openSettingsAfterStart = false): void {
     }, 1000);
   }
 
-  if (process.env.DAISY_OPEN_SETTINGS === "1") {
+  if (process.env.MILO_OPEN_SETTINGS === "1") {
     setTimeout(() => {
-      log("[test] Opening settings window via DAISY_OPEN_SETTINGS env");
+      log("[test] Opening settings window via MILO_OPEN_SETTINGS env");
       createSettingsWindow(true);
     }, 3000);
   }
@@ -343,7 +343,7 @@ function startRuntime(openSettingsAfterStart = false): void {
 
 
 
-  // A Windows installer launches Daisy when it completes.  Show the setup UI
+  // A Windows installer launches Milo when it completes.  Show the setup UI
   // on that first packaged launch instead of starting invisibly in the tray.
   // The marker prevents the window from opening again on every later launch
   // (including launch-at-login).
@@ -383,9 +383,9 @@ function requestInitialMacPermissions(): void {
     try {
       const { response } = await dialog.showMessageBox({
         type: "info",
-        title: "完成 Daisy 权限授权",
+        title: "完成 Milo 权限授权",
         message: "首次使用需要授权麦克风和辅助功能",
-        detail: "麦克风用于识别语音指令；辅助功能用于全局快捷键。点击“开始授权”后，Daisy 会先请求麦克风权限，再自动打开“辅助功能”设置页，请在 Daisy 右侧开启开关。",
+        detail: "麦克风用于识别语音指令；辅助功能用于全局快捷键。点击“开始授权”后，Milo 会先请求麦克风权限，再自动打开“辅助功能”设置页，请在 Milo 右侧开启开关。",
         buttons: ["稍后", "开始授权"],
         defaultId: 1,
         cancelId: 0,
@@ -723,7 +723,7 @@ async function tryHandleLocalCommandEarly(text: string): Promise<boolean> {
     clearEarlyCommandTimer();
     sendToFloatWindow(IPC_CHANNELS.ASR_FINAL, text);
     if (result.message) {
-      addChatEntry("daisy", result.message);
+      addChatEntry("milo", result.message);
       updateState("speaking", undefined, { isFinal: true, text: result.message });
       speakResponse(result.message);
       return true;
@@ -777,7 +777,7 @@ function getFinderSelectionFailureMessage(result: FinderSelectionResult): string
     case "access-denied":
       return isWin
         ? "暂时无法读取文件资源管理器的选中项。请确认资源管理器仍处于前台后重试。"
-        : "请先允许 Daisy 自动化访问 Finder，然后再试一次。";
+        : "请先允许 Milo 自动化访问 Finder，然后再试一次。";
     default:
       return isWin
         ? "暂时无法读取文件资源管理器的选中项。请确认资源管理器仍处于前台后重试。"
@@ -1288,7 +1288,7 @@ function handleUserInput(text: string): void {
     if (inputSessionId !== currentSessionId) return;
     if (contextualized.selectionError) {
       const message = contextualized.selectionError;
-      addChatEntry("daisy", message);
+      addChatEntry("milo", message);
       updateState("speaking", undefined, { isFinal: true, text: message });
       speakResponse(message);
       return;
@@ -1308,7 +1308,7 @@ function handleUserInput(text: string): void {
     if (result.handled) {
       log(`Local command handled: ${result.action || ""}`);
       if (result.message) {
-        addChatEntry("daisy", result.message);
+        addChatEntry("milo", result.message);
         updateState("speaking", undefined, { isFinal: true, text: result.message });
         speakResponse(result.message);
         return;
@@ -1397,7 +1397,7 @@ function handleLLMRequest(text: string, options: {
     if (announceSilentFinderCompletion) {
       const message = "已完成选中文件操作。";
       log("Finder selection silent task completed: speaking concise result");
-      addChatEntry("daisy", message);
+      addChatEntry("milo", message);
       updateState("speaking", undefined, { isFinal: true, text: message });
       speakResponse(message);
       return;
@@ -1415,7 +1415,7 @@ function handleLLMRequest(text: string, options: {
     } else {
       conversation.addAssistantMessage(displayText);
     }
-    addChatEntry("daisy", displayText);
+    addChatEntry("milo", displayText);
     toolAckPending = false;
 
     if (!displayText.trim()) {
@@ -1678,7 +1678,7 @@ function runAppleScript(script: string): Promise<string> {
  */
 async function sendWindowsMediaPlayPause(): Promise<void> {
   const script = `Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public class U { [DllImport("user32.dll")] public static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo); }'; [U]::keybd_event(0xB3, 0, 0, [UIntPtr]::Zero); [U]::keybd_event(0xB3, 0, 2, [UIntPtr]::Zero)`;
-  const tmpFile = path.join(os.tmpdir(), `daisy-media-${Date.now()}.ps1`);
+  const tmpFile = path.join(os.tmpdir(), `milo-media-${Date.now()}.ps1`);
   fs.writeFileSync(tmpFile, script, "utf-8");
   try {
     await execFileAsync(
@@ -1913,7 +1913,7 @@ function sendToSettingsWindow(channel: string, ...args: unknown[]): void {
 
 // ==================== 对话历史 ====================
 interface ChatEntry {
-  sender: "user" | "daisy";
+  sender: "user" | "milo";
   text: string;
   timestamp: number;
 }
@@ -1940,11 +1940,11 @@ function saveConversationHistory(): void {
   } catch { /* ignore */ }
 }
 
-function addChatEntry(sender: "user" | "daisy", text: string): void {
+function addChatEntry(sender: "user" | "milo", text: string): void {
   if (!text.trim()) return;
   conversationHistory.push({ sender, text: text.trim(), timestamp: Date.now() });
   if (conversationHistory.length > MAX_HISTORY * 2) {
-    // Keep last MAX_HISTORY pairs (user + daisy)
+    // Keep last MAX_HISTORY pairs (user + milo)
     conversationHistory = conversationHistory.slice(-MAX_HISTORY * 2);
   }
   saveConversationHistory();

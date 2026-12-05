@@ -37,8 +37,8 @@ function getUserDataPath(): string {
     return app.getPath("userData");
   } catch {
     return process.platform === "win32"
-      ? path.join(process.env.APPDATA || path.join(os.homedir(), "AppData", "Roaming"), "Daisy")
-      : path.join(os.homedir(), "Library", "Application Support", "Daisy");
+      ? path.join(process.env.APPDATA || path.join(os.homedir(), "AppData", "Roaming"), "Milo")
+      : path.join(os.homedir(), "Library", "Application Support", "Milo");
   }
 }
 
@@ -57,8 +57,8 @@ function getOfficeCliStatePath(): string {
 
 function getOfficeCliHome(): string {
   // OfficeCLI also knows how to install MCP/skill integrations for coding tools.
-  // Daisy must never let a document helper modify the user's Codex/Claude/Cursor
-  // configuration, so its HOME is intentionally isolated inside Daisy data.
+  // Milo must never let a document helper modify the user's Codex/Claude/Cursor
+  // configuration, so its HOME is intentionally isolated inside Milo data.
   return path.join(getOfficeCliDirectory(), "home");
 }
 
@@ -146,7 +146,7 @@ async function fetchLatestRelease(): Promise<ReleaseInfo> {
     `https://github.com/${OFFICECLI_REPOSITORY}/releases/latest`,
     {
       redirect: "follow",
-      headers: { "User-Agent": "Daisy-OfficeCLI-Manager" },
+      headers: { "User-Agent": "Milo-OfficeCLI-Manager" },
     },
   );
   if (!latestResponse.ok) {
@@ -163,7 +163,7 @@ async function fetchLatestRelease(): Promise<ReleaseInfo> {
   const assetName = getAssetName();
   const sumsResponse = await fetch(
     `https://github.com/${OFFICECLI_REPOSITORY}/releases/download/${tag}/SHA256SUMS`,
-    { headers: { "User-Agent": "Daisy-OfficeCLI-Manager" } },
+    { headers: { "User-Agent": "Milo-OfficeCLI-Manager" } },
   );
   if (!sumsResponse.ok) {
     throw new Error(`无法下载 OfficeCLI 校验清单（HTTP ${sumsResponse.status}）`);
@@ -183,7 +183,7 @@ async function fetchLatestRelease(): Promise<ReleaseInfo> {
 async function downloadVerifiedBinary(release: ReleaseInfo, temporaryPath: string): Promise<void> {
   const response = await fetch(
     `https://github.com/${OFFICECLI_REPOSITORY}/releases/download/${release.tag}/${release.assetName}`,
-    { headers: { "User-Agent": "Daisy-OfficeCLI-Manager" } },
+    { headers: { "User-Agent": "Milo-OfficeCLI-Manager" } },
   );
   if (!response.ok) {
     throw new Error(`OfficeCLI 下载失败（HTTP ${response.status}）`);
@@ -206,7 +206,7 @@ async function removeQuarantine(binaryPath: string): Promise<void> {
       timeout: 5_000,
     });
   } catch {
-    // Files fetched by Daisy normally have no quarantine attribute. If there is
+    // Files fetched by Milo normally have no quarantine attribute. If there is
     // none, xattr exits non-zero, which is also harmless.
   }
 }
@@ -461,7 +461,7 @@ export async function officeDocument(
           }
         }
         // OfficeCLI plugins may later cover more formats. Until a matching
-        // plugin is installed, keep Daisy's established converter as a safe
+        // plugin is installed, keep Milo's established converter as a safe
         // fallback instead of pretending the conversion succeeded.
         const { convertDocument } = await import("./macos");
         return await convertDocument(source, target);

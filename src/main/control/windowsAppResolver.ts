@@ -168,7 +168,7 @@ function walkExecutables(directory: string, depth: number, index: IndexedTarget[
 }
 
 function writeTempScript(script: string): string {
-  const tmpFile = path.join(os.tmpdir(), `daisy-app-${Date.now()}-${Math.random().toString(36).slice(2)}.ps1`);
+  const tmpFile = path.join(os.tmpdir(), `milo-app-${Date.now()}-${Math.random().toString(36).slice(2)}.ps1`);
   fs.writeFileSync(tmpFile, script, "utf-8");
   return tmpFile;
 }

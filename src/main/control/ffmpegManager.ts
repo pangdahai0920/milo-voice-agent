@@ -11,7 +11,7 @@ import { announceToUser } from "../utils/announce";
 const execFileAsync = promisify(execFile);
 
 /**
- * Windows ffmpeg auto-installer. On first use of an audio/video tool, Daisy
+ * Windows ffmpeg auto-installer. On first use of an audio/video tool, Milo
  * downloads a portable ffmpeg build from BtbN/FFmpeg-Builds (SHA-256 verified),
  * extracts ffmpeg.exe into userData/tools/ffmpeg, announces the install via
  * TTS, then runs the requested ffmpeg command. No Node native addon, no
@@ -27,7 +27,7 @@ function getUserDataPath(): string {
   } catch {
     return path.join(
       process.env.APPDATA || path.join(os.homedir(), "AppData", "Roaming"),
-      "Daisy",
+      "Milo",
     );
   }
 }
@@ -65,7 +65,7 @@ async function fetchLatestFfmpeg(): Promise<FfmpegRelease> {
   try {
     const sumsResponse = await fetch(
       `https://github.com/${FFMPEG_REPOSITORY}/releases/download/${FFMPEG_TAG}/SHA256SUMS`,
-      { headers: { "User-Agent": "Daisy-ffmpeg-Manager" } },
+      { headers: { "User-Agent": "Milo-ffmpeg-Manager" } },
     );
     if (sumsResponse.ok) {
       const checksumLine = (await sumsResponse.text())
@@ -124,7 +124,7 @@ async function downloadAndExtract(release: FfmpegRelease): Promise<void> {
 
   const response = await fetch(
     `https://github.com/${FFMPEG_REPOSITORY}/releases/download/${FFMPEG_TAG}/${release.assetName}`,
-    { headers: { "User-Agent": "Daisy-ffmpeg-Manager" } },
+    { headers: { "User-Agent": "Milo-ffmpeg-Manager" } },
   );
   if (!response.ok) {
     throw new Error(`ffmpeg 下载失败（HTTP ${response.status}）`);

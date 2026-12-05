@@ -6,9 +6,9 @@ import dotenv from "dotenv";
 
 function getUserDataEnvPath(): string {
   try {
-    return path.join(app.getPath("userData"), "daisy.env");
+    return path.join(app.getPath("userData"), "milo.env");
   } catch {
-    return path.join(os.homedir(), ".daisy.env");
+    return path.join(os.homedir(), ".milo.env");
   }
 }
 
@@ -16,10 +16,10 @@ function findEnvFile(): string | null {
   const userDataEnv = getUserDataEnvPath();
   const candidates = [
     userDataEnv,
-    path.join(process.cwd(), "daisy.env"),
-    path.join(__dirname, "..", "..", "..", "daisy.env"),
-    path.join(__dirname, "..", "..", "daisy.env"),
-    path.join(app?.getAppPath?.() || "", "daisy.env"),
+    path.join(process.cwd(), "milo.env"),
+    path.join(__dirname, "..", "..", "..", "milo.env"),
+    path.join(__dirname, "..", "..", "milo.env"),
+    path.join(app?.getAppPath?.() || "", "milo.env"),
     path.join(process.cwd(), ".env"),
     path.join(__dirname, "..", "..", "..", ".env"),
     path.join(__dirname, "..", "..", ".env"),
@@ -37,7 +37,7 @@ function findEnvFile(): string | null {
 function loadEnv(): void {
   const envPath = findEnvFile();
   if (envPath) {
-    // The user's persisted Daisy settings must win over inherited process
+    // The user's persisted Milo settings must win over inherited process
     // variables. Without override, a stale GLOBAL_SHORTCUT supplied by a
     // parent process can silently replace the value the user just saved.
     dotenv.config({ path: envPath, override: true });
@@ -91,7 +91,7 @@ export const config = {
   },
   wakeWord: {
     enabled: process.env.WAKE_WORD_ENABLED !== "false",
-    keyword: process.env.WAKE_WORD || "嘿 Daisy",
+    keyword: process.env.WAKE_WORD || "嘿 Milo",
   },
   firecrawl: {
     apiKey: process.env.FIRECRAWL_API_KEY || "",

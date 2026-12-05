@@ -9,7 +9,7 @@ import { log } from "../utils/logger";
 const execFileAsync = promisify(execFile);
 const FIELD_SEPARATOR = "\u001f";
 const FINDER_SELECTION_TIMEOUT_MS = 800;
-export const FINDER_SELECTION_CONTEXT_MARKER = "【Daisy 本次选中项】";
+export const FINDER_SELECTION_CONTEXT_MARKER = "【Milo 本次选中项】";
 
 export interface FinderSelectionItem {
   path: string;
@@ -155,7 +155,7 @@ public static class DesktopAcc{
 }
 "@
 $shell=New-Object -ComObject Shell.Application
-$debugOn = $env:DAISY_DEBUG_SELECTION -eq '1'
+$debugOn = $env:MILO_DEBUG_SELECTION -eq '1'
 $IID_IAccessible=[Guid]"618736e0-3c3d-11cf-810c-00aa00389b71"
 function GetTitle($h){ $sb=New-Object System.Text.StringBuilder(256); [void][WinFW]::GetWindowText($h,$sb,256); return $sb.ToString() }
 function GetClass($h){ $sb=New-Object System.Text.StringBuilder(256); [void][WinFW]::GetClassName($h,$sb,256); return $sb.ToString() }
@@ -293,7 +293,7 @@ function ensureExplorerProcess(): ChildProcess | null {
     return explorerProc;
   }
   try {
-    const tmpFile = path.join(os.tmpdir(), `daisy-explorer-${Date.now()}.ps1`);
+    const tmpFile = path.join(os.tmpdir(), `milo-explorer-${Date.now()}.ps1`);
     fs.writeFileSync(tmpFile, EXPLORER_SELECTION_PS, "utf-8");
     explorerScriptFile = tmpFile;
     const proc = spawn("powershell.exe", ["-NoProfile", "-NonInteractive", "-STA", "-ExecutionPolicy", "Bypass", "-File", tmpFile], {

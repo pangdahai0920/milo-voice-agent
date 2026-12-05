@@ -16,7 +16,7 @@ function getBridge(): NativeOverlayBridge | null {
   if (process.platform !== "darwin") return null;
   if (bridge) return bridge;
   try {
-    bridge = require(getBundledBin("daisy-window-selector.node")) as NativeOverlayBridge;
+    bridge = require(getBundledBin("milo-window-selector.node")) as NativeOverlayBridge;
     return bridge;
   } catch (error) {
     logError("Unable to load native macOS overlay bridge", error);
@@ -54,7 +54,7 @@ export function raiseMacOSOverlay(window: BrowserWindow): void {
  * macOS does not let a normal foreground (Dock) application place a window in
  * another application's fullscreen Space. Electron switches between its
  * foreground and UIElement process types when `setVisibleOnAllWorkspaces` is
- * invoked at show time. When the user hides Daisy from the Dock, it must stay
+ * invoked at show time. When the user hides Milo from the Dock, it must stay
  * an accessory app after the final overlay hides; switching back to regular
  * would make macOS put its Dock icon back.
  */

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * 通过 Electron webContents API 从主进程模拟前端调用 IPC。
- * 用法：这个脚本会连到已运行的 Daisy Dev 进程，通过 debug port 触发 JS 执行。
+ * 用法：这个脚本会连到已运行的 Milo Dev 进程，通过 debug port 触发 JS 执行。
  *
- * 简化版本：让运行中的 Daisy Dev 加载后一段时间自动执行几个 diriAPI 调用
+ * 简化版本：让运行中的 Milo Dev 加载后一段时间自动执行几个 diriAPI 调用
  * 并把结果输出到主进程日志。
  *
  * 由于 Electron 默认不开 remote debug，我们改用另一种方式：

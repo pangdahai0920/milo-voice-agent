@@ -38,7 +38,7 @@ interface SettingsState {
 }
 
 interface ChatEntry {
-  sender: "user" | "daisy";
+  sender: "user" | "milo";
   text: string;
   timestamp: number;
 }
@@ -304,10 +304,10 @@ export default function App() {
     try {
       const ok = await window.diriAPI.updateConfig(payload);
       if (ok) {
-        showTemporaryStatus("✓ 保存成功，已同步到 daisy.env", "success");
+        showTemporaryStatus("✓ 保存成功，已同步到 milo.env", "success");
         await refreshWhisperStatus();
       } else {
-        showTemporaryStatus("保存失败：主进程写入 daisy.env 出错", "error");
+        showTemporaryStatus("保存失败：主进程写入 milo.env 出错", "error");
       }
     } catch (err: any) {
       showTemporaryStatus("保存失败：" + (err?.message || err), "error");
@@ -421,7 +421,7 @@ export default function App() {
           <div className="flex items-center gap-[18px] pb-5 mb-5 border-b border-white/50 relative">
             <IdleOrb />
             <div>
-              <h1 className="font-display font-bold text-[21px] tracking-wide text-slate-800">Daisy</h1>
+              <h1 className="font-display font-bold text-[21px] tracking-wide text-slate-800">Milo</h1>
               <p className="text-[11px] font-medium text-slate-400 mt-0.5">智能助理</p>
             </div>
           </div>
@@ -654,7 +654,7 @@ export default function App() {
                         <div className="flex flex-col gap-1 pr-4">
                           <h4 className="text-sm font-semibold text-slate-800">启用语音唤醒</h4>
                           <p className="text-[11px] text-slate-400">
-                            对着麦克风说出 <strong className="font-semibold text-[14px] text-slate-800 bg-slate-100/80 px-1.5 py-0.5 rounded-[4px] mx-1">"Hey, Daisy"</strong> 即可唤醒助理
+                            对着麦克风说出 <strong className="font-semibold text-[14px] text-slate-800 bg-slate-100/80 px-1.5 py-0.5 rounded-[4px] mx-1">"Hey, Milo"</strong> 即可唤醒助理
                           </p>
                         </div>
                         <label className="glass-switch-container">
@@ -762,8 +762,8 @@ export default function App() {
                     </div>
                     <div className="liquid-glass p-5 rounded-[22px] flex items-center justify-between">
                       <div className="flex flex-col gap-1 pr-4">
-                        <h4 className="text-sm font-semibold text-slate-800">在 Dock 中显示 Daisy</h4>
-                        <p className="text-[11px] text-slate-400">关闭后 Daisy 仍在后台运行，可从菜单栏图标打开设置或重新显示 Dock</p>
+                        <h4 className="text-sm font-semibold text-slate-800">在 Dock 中显示 Milo</h4>
+                        <p className="text-[11px] text-slate-400">关闭后 Milo 仍在后台运行，可从菜单栏图标打开设置或重新显示 Dock</p>
                       </div>
                       <label className="glass-switch-container">
                         <input type="checkbox" checked={settings.SHOW_DOCK_ICON}
@@ -774,7 +774,7 @@ export default function App() {
                     <div className="liquid-glass p-5 rounded-[22px] flex items-center justify-between mt-5">
                       <div className="flex flex-col gap-1 pr-4">
                         <h4 className="text-sm font-semibold text-slate-800">开机自启</h4>
-                        <p className="text-[11px] text-slate-400">在您的计算机启动或登录系统时，自动激活并后台运行 Daisy</p>
+                        <p className="text-[11px] text-slate-400">在您的计算机启动或登录系统时，自动激活并后台运行 Milo</p>
                       </div>
                       <label className="glass-switch-container">
                         <input type="checkbox" checked={settings.AUTO_LAUNCH}
@@ -898,7 +898,7 @@ export default function App() {
                     <History className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-sm text-slate-800">Daisy · 对话历史</h3>
+                    <h3 className="font-semibold text-sm text-slate-800">Milo · 对话历史</h3>
                     <p className="text-[10px] text-slate-400 font-medium">最近 20 次交互记录</p>
                   </div>
                 </div>
@@ -920,7 +920,7 @@ export default function App() {
                   <div className="flex flex-col items-center justify-center h-full text-center text-slate-400 py-12">
                     <History className="w-8 h-8 mb-3 opacity-30" />
                     <p className="text-[13px] font-medium">暂无对话历史</p>
-                    <p className="text-[11px] mt-1">通过快捷键或唤醒词与 Daisy 对话后，记录会显示在这里</p>
+                    <p className="text-[11px] mt-1">通过快捷键或唤醒词与 Milo 对话后，记录会显示在这里</p>
                   </div>
                 ) : (
                   chatHistory.map((chat, idx) => (
@@ -949,7 +949,7 @@ export default function App() {
               <div className="w-12 h-12 rounded-full bg-rose-50 border border-rose-100 mx-auto flex items-center justify-center mb-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
                 <Power className="w-6 h-6 text-rose-500" />
               </div>
-              <h3 className="font-semibold text-slate-800 text-base mb-2">退出 Daisy 助手</h3>
+              <h3 className="font-semibold text-slate-800 text-base mb-2">退出 Milo 助手</h3>
               <p className="text-[12px] text-slate-400 mb-5 leading-relaxed">退出后，语音监听及快捷键唤醒服务将会完全中断。确定要退出吗？</p>
               <div className="flex gap-3">
                 <button onClick={() => setIsQuitConfirmOpen(false)}

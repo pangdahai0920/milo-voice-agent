@@ -110,7 +110,7 @@ export class WhisperAsrSession extends EventEmitter {
         "--no-timestamps",
         "-t", "4",
         "-np",
-        "--prompt", "Daisy, 黛西",
+        "--prompt", "Milo",
         "-sns",
       ], {
         timeout: 15000,

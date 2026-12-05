@@ -27,7 +27,7 @@ function prepareFloatOverlayForFullScreen(): void {
   if (process.platform === "darwin") {
     floatWindow.setVisibleOnAllWorkspaces(true, {
       visibleOnFullScreen: true,
-      // The native window was created while Daisy was an accessory app. Keep
+      // The native window was created while Milo was an accessory app. Keep
       // that process type while it joins the active fullscreen Space.
       skipTransformProcessType: true,
     });
@@ -73,7 +73,7 @@ export function createFloatWindow(): BrowserWindow {
 
   floatWindow.loadFile(path.join(__dirname, "../../renderer/float.html"));
   // Do not use Electron's system-wide content protection here. It also hides
-  // the orb from third-party screen recorders such as Screen Studio. Daisy's
+  // the orb from third-party screen recorders such as Screen Studio. Milo's
   // own full-screen capture path hides the orb only for that single frame.
   floatWindow.setAlwaysOnTop(true, "screen-saver", 1);
   configureMacOSOverlay(floatWindow);

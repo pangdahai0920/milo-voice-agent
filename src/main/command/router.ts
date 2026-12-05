@@ -865,7 +865,7 @@ tell application "System Events"
     set allProcesses to application processes whose visible is true
     repeat with p in allProcesses
         set pName to name of p
-        if pName is not in {"${keepAppName}", "Daisy", "Finder"} then
+        if pName is not in {"${keepAppName}", "Milo", "Finder"} then
             try
                 set value of attribute "AXMinimized" of every window of p to true
             end try

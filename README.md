@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="assets/readme/daisy-hero.png" alt="Daisy — 极速语音交互智能体" width="720" />
+  <img src="assets/readme/milo-hero.png" alt="Milo — 极速语音交互智能体" width="720" />
 </p>
 
-<h1 align="center">Daisy</h1>
+<h1 align="center">Milo</h1>
 
 <p align="center">
   <strong>支持 macOS 与 Windows 的语音优先 AI 桌面助手</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/forestai123456/Daisy-Voice-Agent/releases">下载</a> ·
+  <a href="https://github.com/pangdahai0920/milo-voice-agent/releases">下载</a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="#能为你做什么">能力一览</a> ·
   <a href="#隐私与安全">隐私与安全</a>
@@ -22,17 +22,17 @@
   <img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License" />
 </p>
 
-> 按住快捷键，说完松开。Daisy 把语音识别、AI 理解、系统操作和自然语音播报连成一次流畅的桌面交互。
+> 按住快捷键，说完松开。Milo 把语音识别、AI 理解、系统操作和自然语音播报连成一次流畅的桌面交互。
 
-## Daisy 是什么？
+## Milo 是什么？
 
-Daisy 是运行在桌面端的轻量语音助手：一个始终可调用的悬浮球，负责把一句自然语言变成实际操作或简洁回答。它不依赖固定命令词；你可以像和助手说话一样让它搜索资料、控制电脑、处理日程，或直接完成日常桌面任务。
+Milo 是运行在桌面端的轻量语音助手：一个始终可调用的悬浮球，负责把一句自然语言变成实际操作或简洁回答。它不依赖固定命令词；你可以像和助手说话一样让它搜索资料、控制电脑、处理日程，或直接完成日常桌面任务。
 
 所有模型与语音服务均由你自行配置。你的 API Key、Token 与个人设置只保存在本机，不会随仓库或安装包分发。
 
 ## 能为你做什么？
 
-| 场景 | Daisy 能做的事 |
+| 场景 | Milo 能做的事 |
 | --- | --- |
 | **自然语音对话** | 按住快捷键说话（macOS 默认为右侧 `Option`，Windows 默认为 `F8`），松开自动发送；AI 流式生成回答，并由中文 TTS 自然播报。 |
 | **应用与窗口控制** | 打开、关闭或隐藏应用；发送快捷键；输入文本；调节音量；控制媒体播放；锁屏或息屏。 |
@@ -44,7 +44,7 @@ Daisy 是运行在桌面端的轻量语音助手：一个始终可调用的悬�
 ### 你可以这样说
 
 ```text
-打开 B 站搜索 Daisy 教程
+打开 B 站搜索 Milo 教程
 把音量调低一点
 明天上午十点提醒我给客户回电话
 北京明天的天气怎么样
@@ -60,7 +60,7 @@ Daisy 是运行在桌面端的轻量语音助手：一个始终可调用的悬�
 
 - **macOS**：默认按住右侧 `Option` 键开始说话；
 - **Windows**：默认按住 `F8` 键开始说话；
-松开后 Daisy 自动结束录音、提交识别结果并开始处理。也可在设置中开启“嘿 Daisy”唤醒词。
+松开后 Milo 自动结束录音、提交识别结果并开始处理。也可在设置中开启“嘿 Milo”唤醒词。
 
 ### 快速反馈，而不是黑箱等待
 
@@ -68,26 +68,26 @@ Daisy 是运行在桌面端的轻量语音助手：一个始终可调用的悬�
 
 ### 让网页搜索回到正确的网站
 
-“打开抖音搜索世界杯”不会退化为普通浏览器搜索；Daisy 会直接进入目标服务的站内搜索。对没有独立桌面应用的网站，例如视频号、红果短剧或夸克，Daisy 会直接打开其网页入口。
+“打开抖音搜索世界杯”不会退化为普通浏览器搜索；Milo 会直接进入目标服务的站内搜索。对没有独立桌面应用的网站，例如视频号、红果短剧或夸克，Milo 会直接打开其网页入口。
 
 ## 快速开始
 
 ### 1. 安装
 
-前往 [Releases 页面](https://github.com/forestai123456/Daisy-Voice-Agent/releases) 下载适合你系统的安装包：
+前往 [Releases 页面](https://github.com/pangdahai0920/milo-voice-agent/releases) 下载适合你系统的安装包：
 
-- **macOS (Apple Silicon)**: 下载 `Daisy-*-arm64.dmg`，打开后将 **Daisy** 拖入“应用程序”文件夹。
-  > 首次运行若被 macOS 拦截：在“应用程序”中按住 `Control` 点击 Daisy，选择“打开”，再在确认框中点击“打开”；必要时可前往“系统设置 → 隐私与安全性”选择“仍要打开”。
-- **Windows (x64)**: 下载 `Daisy-Windows-x64-*-Setup.exe` 双击安装运行。
+- **macOS (Apple Silicon)**: 下载 `Milo-*-arm64.dmg`，打开后将 **Milo** 拖入“应用程序”文件夹。
+  > 首次运行若被 macOS 拦截：在“应用程序”中按住 `Control` 点击 Milo，选择“打开”，再在确认框中点击“打开”；必要时可前往“系统设置 → 隐私与安全性”选择“仍要打开”。
+- **Windows (x64)**: 下载 `Milo-Windows-x64-*-Setup.exe` 双击安装运行。
 
 ### 2. 配置服务
 
-首次打开 Daisy，在设置界面填入你自己的服务凭据：
+首次打开 Milo，在设置界面填入你自己的服务凭据：
 
 1. **AI 对话模型**：DeepSeek 或兼容 OpenAI 接口的模型配置；
 2. **语音识别**：火山引擎 / 豆包 ASR 的 App ID 与 Access Token；
 3. **语音播报**：默认使用 Microsoft Edge TTS，可在设置中调整；
-4. **可选唤醒词**：使用“嘿 Daisy”时，按提示配置本地 `whisper.cpp` 模型文件。
+4. **可选唤醒词**：使用“嘿 Milo”时，按提示配置本地 `whisper.cpp` 模型文件。
 
 ### 3. 授权系统权限
 
@@ -99,11 +99,11 @@ Daisy 是运行在桌面端的轻量语音助手：一个始终可调用的悬�
 环境要求：Node.js 22 或更新版本，以及 npm。
 
 ```bash
-git clone https://github.com/forestai123456/Daisy-Voice-Agent.git
-cd Daisy-Voice-Agent
+git clone https://github.com/pangdahai0920/milo-voice-agent.git
+cd milo-voice-agent
 npm install
-cp .env.example daisy.env
-# 编辑 daisy.env，填入你自己的密钥；请勿提交该文件
+cp .env.example milo.env
+# 编辑 milo.env，填入你自己的密钥；请勿提交该文件
 npm run dev
 ```
 
@@ -118,7 +118,7 @@ npm run dev
   npm run dist:win
   ```
 
-产物会生成在 `releases/` 目录。`daisy.env` 已被 Git 忽略，并明确排除在安装包之外。
+产物会生成在 `releases/` 目录。`milo.env` 已被 Git 忽略，并明确排除在安装包之外。
 
 ## 项目结构
 
@@ -133,8 +133,8 @@ assets/         # 图标、各平台二进制依赖库（whisper-cli, SwitchAudi
 ## 隐私与安全
 
 - 仓库与 Release 包不包含开发者的 API Key、Access Token 或个人配置；
-- 请勿提交或分享自己的 `daisy.env`、日志和截图，其中可能包含敏感信息；
-- Daisy 可以按你的要求控制系统、访问文件或运行命令。请仅在可信设备上使用，并谨慎确认涉及文件删除、外发信息或终端命令的请求；
+- 请勿提交或分享自己的 `milo.env`、日志和截图，其中可能包含敏感信息；
+- Milo 可以按你的要求控制系统、访问文件或运行命令。请仅在可信设备上使用，并谨慎确认涉及文件删除、外发信息或终端命令的请求；
 - 这是一个面向个人桌面的工具，请自行评估所配置模型与第三方服务的隐私政策。
 
 ## 贡献

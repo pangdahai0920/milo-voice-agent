@@ -1,11 +1,11 @@
-# Daisy — Agent Notes
+# Milo — Agent Notes
 
 ## 项目概述
 
-`Daisy` 是一个 macOS 上的 AI 语音助手，支持快捷键 and 语音唤醒两种交互方式。
+`Milo` 是一个 macOS 上的 AI 语音助手，支持快捷键 and 语音唤醒两种交互方式。
 
 - **快捷键模式**：按住右侧 Option 说话，松手自动发送（带 150ms 防抖）
-- **语音唤醒模式**：喊 "嘿 Daisy" 唤醒，唤醒后自动监听，3 秒静音自动发送
+- **语音唤醒模式**：喊 "嘿 Milo" 唤醒，唤醒后自动监听，3 秒静音自动发送
 - **唤醒词检测**：whisper.cpp 本地识别（ggml-base.bin），零云端费用，安全隐私
 - **语音识别**：火山引擎 / 豆包 Seed ASR（流式 WebSocket，仅唤醒后调用）
 - **AI 回答**：DeepSeek V4 Flash（流式 SSE + Function Calling + 双通道 JSON 输出）
@@ -74,12 +74,12 @@ npm run pack         # 打包 .app（不签名）
 npm run dist:mac     # 打包 macOS .app + .dmg
 
 # 安装并覆盖到 /Applications
-npm run pack && rm -rf /Applications/Daisy.app && cp -R releases/mac-arm64/Daisy.app /Applications/Daisy.app && open /Applications/Daisy.app
+npm run pack && rm -rf /Applications/Milo.app && cp -R releases/mac-arm64/Milo.app /Applications/Milo.app && open /Applications/Milo.app
 ```
 
 ## 配置
 
-项目根目录 `daisy.env`：
+项目根目录 `milo.env`：
 
 ```env
 VOLCENGINE_APP_ID=...
@@ -92,7 +92,7 @@ DEEPSEEK_MODEL=deepseek-v4-flash
 EDGE_TTS_VOICE=zh-CN-XiaoxiaoNeural
 GLOBAL_SHORTCUT=RightOption
 WAKE_WORD_ENABLED=true
-WAKE_WORD=嘿 Daisy
+WAKE_WORD=嘿 Milo
 ```
 
 ## 外部依赖
@@ -104,7 +104,7 @@ WAKE_WORD=嘿 Daisy
 ## macOS 权限
 
 - **麦克风权限**：音频采集
-- **辅助功能权限**：AppleScript 控制键盘、读取选中文本（**注意**：应用更名为 Daisy 后，需在 `系统设置` -> `隐私与安全性` -> `辅助功能` 中重新授予 `Daisy.app` 权限）
+- **辅助功能权限**：AppleScript 控制键盘、读取选中文本（**注意**：应用更名为 Milo 后，需在 `系统设置` -> `隐私与安全性` -> `辅助功能` 中重新授予 `Milo.app` 权限）
 - **输入监控权限**：全局快捷键捕获
 
 ## 工具列表（28 个）
@@ -129,8 +129,8 @@ WAKE_WORD=嘿 Daisy
 | create_note / search_notes | 新建/搜索 macOS 备忘录 | AppleScript → Notes.app |
 | create_reminder | 新建 macOS 提醒事项 | AppleScript → Reminders.app |
 | create_calendar_event / get_calendar_events | 创建/查看 macOS 日历事件 | AppleScript → Calendar.app |
-| set_timer | 设定倒计时通知 (以 Daisy 计时器为通知源) | 后台 sleep + afplay |
-| set_alarm | 设定闹钟 (以 Daisy 闹钟为通知源) | 后台 sleep + afplay |
+| set_timer | 设定倒计时通知 (以 Milo 计时器为通知源) | 后台 sleep + afplay |
+| set_alarm | 设定闹钟 (以 Milo 闹钟为通知源) | 后台 sleep + afplay |
 | search_maps | 在 macOS 地图应用中搜索地点 | `maps://` 协议跳转 |
 | sports_schedule | 查询指定体育联赛日程表 | 接口解析 |
 | download_media | 使用 yt-dlp 自动下载网络音视频文件 | yt-dlp 脚本分发 |

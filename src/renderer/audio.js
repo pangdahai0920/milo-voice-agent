@@ -19,8 +19,8 @@ let liveModeEnabled = false;
 let shuttingDown = false;
 let sustainedExternalAudioActive = false;
 const playbackSpeechGate =
-  typeof DaisyLivePlaybackSpeechGate !== "undefined"
-    ? new DaisyLivePlaybackSpeechGate.LivePlaybackSpeechGate()
+  typeof MiloLivePlaybackSpeechGate !== "undefined"
+    ? new MiloLivePlaybackSpeechGate.LivePlaybackSpeechGate()
     : null;
 let playbackSpeechGateActivity = false;
 

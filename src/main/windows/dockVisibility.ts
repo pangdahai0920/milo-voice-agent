@@ -37,18 +37,18 @@ function getTrayIcon() {
 function rebuildTrayMenu(): void {
   if (!tray) return;
   const items: Electron.MenuItemConstructorOptions[] = [
-    { label: "打开 Daisy 设置", click: openSettings },
+    { label: "打开 Milo 设置", click: openSettings },
   ];
   if (process.platform === "darwin") {
     items.push({
-      label: "在 Dock 中显示 Daisy",
+      label: "在 Dock 中显示 Milo",
       type: "checkbox",
       checked: showInDock,
       click: (item) => onDockVisibilityChange?.(item.checked),
     });
   }
   items.push({ type: "separator" });
-  items.push({ label: "退出 Daisy", click: () => app.quit() });
+  items.push({ label: "退出 Milo", click: () => app.quit() });
   tray.setContextMenu(Menu.buildFromTemplate(items));
 }
 
@@ -60,12 +60,12 @@ function ensureTray(): void {
 
   try {
     tray = new Tray(getTrayIcon());
-    tray.setToolTip("Daisy 智能助手");
+    tray.setToolTip("Milo 智能助手");
     tray.on("click", openSettings);
     rebuildTrayMenu();
   } catch (error) {
     tray = null;
-    logError("Unable to create Daisy menu-bar icon", error);
+    logError("Unable to create Milo menu-bar icon", error);
   }
 }
 
@@ -123,7 +123,7 @@ export function initializeDockVisibility(
   syncDockVisibility(true);
 }
 
-/** Whether Daisy should behave as a normal Dock application on macOS. */
+/** Whether Milo should behave as a normal Dock application on macOS. */
 export function shouldShowInDock(): boolean {
   return showInDock;
 }

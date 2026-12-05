@@ -591,7 +591,7 @@ function isPointInOrb(x, y) {
   return normalizedX * normalizedX + normalizedY * normalizedY <= 1;
 }
 
-// A click while Daisy is delivering a final answer only mutes that answer's
+// A click while Milo is delivering a final answer only mutes that answer's
 // speech. The main process intentionally keeps the answer state and panel open.
 canvas.addEventListener("click", () => {
   if (currentState === "speaking") {

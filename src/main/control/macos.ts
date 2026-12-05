@@ -148,7 +148,7 @@ export async function quitApplication(name: string): Promise<string> {
 
 export async function quitAllApplications(excludeNames: string[] = []): Promise<string> {
   try {
-    const defaultExcludes = ["Finder", "Terminal", "iTerm", "iTerm2", "Diri", "Daisy", "Xcode"];
+    const defaultExcludes = ["Finder", "Terminal", "iTerm", "iTerm2", "Diri", "Milo", "Xcode"];
     const allExcludes = Array.from(new Set([...defaultExcludes, ...excludeNames]));
     const conditions = allExcludes.map(name => `appStr is not "${name}"`).join(" and ");
     
@@ -821,7 +821,7 @@ export async function setTimer(seconds: number): Promise<string> {
     const secs = seconds % 60;
     const desc = mins > 0 ? `${mins}分${secs > 0 ? secs + "秒" : ""}` : `${secs}秒`;
 
-    const cmd = `nohup bash -c 'sleep ${seconds} && afplay /System/Library/Sounds/Glass.aiff && osascript -e "display notification \\"计时器完成：${desc}\\" with title \\"Daisy 计时器\\"" ' > /dev/null 2>&1 &`;
+    const cmd = `nohup bash -c 'sleep ${seconds} && afplay /System/Library/Sounds/Glass.aiff && osascript -e "display notification \\"计时器完成：${desc}\\" with title \\"Milo 计时器\\"" ' > /dev/null 2>&1 &`;
     await execAsync(cmd);
 
     return `已设置计时器：${desc}，时间到了会播放提示音`;
@@ -864,7 +864,7 @@ export async function setAlarm(time: string, label?: string): Promise<string> {
     const alarmTimeStr = `${m}月${d}日 ${String(h).padStart(2, "0")}:${String(min).padStart(2, "0")}`;
 
     // Background process: sleep until alarm time, then play alarm sound repeatedly + notification
-    const cmd = `nohup bash -c 'sleep ${diffSec} && for i in 1 2 3 4 5; do afplay /System/Library/Sounds/Alarm.aiff 2>/dev/null || afplay /System/Library/Sounds/Sosumi.aiff; sleep 1; done && osascript -e "display notification \\"${alarmLabel}：${alarmTimeStr}\\" with title \\"Daisy 闹钟\\" sound name \\"Sosumi\\"" ' > /dev/null 2>&1 &`;
+    const cmd = `nohup bash -c 'sleep ${diffSec} && for i in 1 2 3 4 5; do afplay /System/Library/Sounds/Alarm.aiff 2>/dev/null || afplay /System/Library/Sounds/Sosumi.aiff; sleep 1; done && osascript -e "display notification \\"${alarmLabel}：${alarmTimeStr}\\" with title \\"Milo 闹钟\\" sound name \\"Sosumi\\"" ' > /dev/null 2>&1 &`;
     await execAsync(cmd);
 
     return `已设置闹钟「${label || "闹钟"}」，时间：${alarmTimeStr}（${timeDesc}响起）`;

@@ -3,6 +3,6 @@ dist/
 releases/
 .DS_Store
 .env
-daisy.env
+milo.env
 *.log
 assets/models/*.bin

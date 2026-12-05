@@ -1,5 +1,5 @@
 /**
- * Windows implementation of the Daisy control layer.
+ * Windows implementation of the Milo control layer.
  *
  * Mirrors the public surface of ./macos.ts but uses Windows-native tooling:
  *   - PowerShell (via temp .ps1 files to avoid AV heuristics)
@@ -48,7 +48,7 @@ function expandPath(p: string): string {
  */
 async function runPowerShell(script: string, options: { timeout?: number } = {}): Promise<string> {
   const tmpDir = os.tmpdir();
-  const tmpFile = path.join(tmpDir, `daisy-ps-${Date.now()}-${Math.random().toString(36).slice(2)}.ps1`);
+  const tmpFile = path.join(tmpDir, `milo-ps-${Date.now()}-${Math.random().toString(36).slice(2)}.ps1`);
   fs.writeFileSync(tmpFile, script, "utf-8");
   try {
     const { stdout } = await execFileAsync(
@@ -70,7 +70,7 @@ async function runPowerShell(script: string, options: { timeout?: number } = {})
 function isProtectedProcess(exeName: string): boolean {
   const lower = exeName.toLowerCase();
   return [
-    "daisy.exe",
+    "milo.exe",
     "electron.exe",
     "explorer.exe",
     "conhost.exe",
@@ -212,7 +212,7 @@ export async function quitAllApplications(excludeNames: string[] = []): Promise<
     }
     const ps = `
 $ErrorActionPreference = 'SilentlyContinue'
-$procs = Get-Process | Where-Object { $_.MainWindowHandle -ne 0 -and $_.ProcessName -ne 'Daisy' -and $_.ProcessName -ne 'electron' }
+$procs = Get-Process | Where-Object { $_.MainWindowHandle -ne 0 -and $_.ProcessName -ne 'Milo' -and $_.ProcessName -ne 'electron' }
 $killed = @()
 foreach ($p in $procs) {
   $exe = $p.ProcessName + '.exe'
@@ -547,7 +547,7 @@ export async function setTimer(seconds: number): Promise<string> {
     const desc = mins > 0 ? `${mins}分${secs > 0 ? secs + "秒" : ""}` : `${secs}秒`;
     setTimeout(() => {
       try {
-        new Notification({ title: "Daisy 计时器", body: `计时器完成：${desc}`, silent: false }).show();
+        new Notification({ title: "Milo 计时器", body: `计时器完成：${desc}`, silent: false }).show();
       } catch (err) {
         logError("[windows] setTimer notification failed", err);
       }
@@ -586,7 +586,7 @@ export async function setAlarm(time: string, label?: string): Promise<string> {
       for (let i = 0; i < 5; i++) {
         setTimeout(() => {
           try {
-            new Notification({ title: "Daisy 闹钟", body: `${label || "闹钟"}：${alarmTimeStr}`, silent: false }).show();
+            new Notification({ title: "Milo 闹钟", body: `${label || "闹钟"}：${alarmTimeStr}`, silent: false }).show();
           } catch (err) {
             logError("[windows] setAlarm notification failed", err);
           }
@@ -746,7 +746,7 @@ function prepareHtmlForConversion(src: string): { htmlPath: string; cleanup: boo
   const content = fs.readFileSync(src, "utf-8");
   const body = ext === ".md" ? markdownToHtml(content) : `<pre style="white-space:pre-wrap;word-wrap:break-word">${escapeHtml(content)}</pre>`;
   const html = buildHtmlDocument(body);
-  const htmlPath = path.join(os.tmpdir(), `daisy-conv-${Date.now()}.html`);
+  const htmlPath = path.join(os.tmpdir(), `milo-conv-${Date.now()}.html`);
   fs.writeFileSync(htmlPath, html, "utf-8");
   return { htmlPath, cleanup: true };
 }
@@ -935,7 +935,7 @@ export async function executeTool(name: string, argsJson: string): Promise<strin
       case "switch_audio_output":
       case "edit_document":
       case "edit_pdf":
-        return `Windows 版 Daisy 暂不支持工具「${name}」。请用其它方式完成该任务，或告知用户该功能在 Windows 上尚未实现。`;
+        return `Windows 版 Milo 暂不支持工具「${name}」。请用其它方式完成该任务，或告知用户该功能在 Windows 上尚未实现。`;
 
       default:
         return `未知工具: ${name}`;

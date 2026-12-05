@@ -1,5 +1,5 @@
 /**
- * Platform dispatcher for the Daisy control layer.
+ * Platform dispatcher for the Milo control layer.
  *
  * On macOS  -> delegates to ./macos  (AppleScript / open / pkill / screencapture ...)
  * On Windows-> delegates to ./windows (PowerShell / Start-Process / taskkill ...)

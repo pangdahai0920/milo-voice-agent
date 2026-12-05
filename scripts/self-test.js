@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Daisy 设置项自测脚本
- * 直接在 Node 层验证：daisy.env 读写、Whisper 路径、getWritableEnvPath 等
+ * Milo 设置项自测脚本
+ * 直接在 Node 层验证：milo.env 读写、Whisper 路径、getWritableEnvPath 等
  * 用于验证主进程逻辑，不涉及 Electron IPC
  */
 
@@ -9,13 +9,13 @@ const path = require("node:path");
 const fs = require("node:fs");
 const os = require("node:os");
 
-console.log("========== Daisy 设置项自测 ==========\n");
+console.log("========== Milo 设置项自测 ==========\n");
 
-// 1. daisy.env 读取
-console.log("[1] 读取 daisy.env...");
-const projectEnv = path.join(process.cwd(), "daisy.env");
+// 1. milo.env 读取
+console.log("[1] 读取 milo.env...");
+const projectEnv = path.join(process.cwd(), "milo.env");
 if (!fs.existsSync(projectEnv)) {
-  console.error("  ✗ daisy.env 不存在:", projectEnv);
+  console.error("  ✗ milo.env 不存在:", projectEnv);
 } else {
   const raw = fs.readFileSync(projectEnv, "utf-8");
   const kv = {};
@@ -59,33 +59,33 @@ console.log(`  whisper-cli: ${cliPath} (${fs.existsSync(cliPath) ? "已安装" :
 
 // 3. userData 路径
 console.log("\n[3] userData 目录...");
-const dataDirDev = path.join(home, "Library/Application Support/Daisy Dev");
-const dataDirProd = path.join(home, "Library/Application Support/Daisy");
-console.log(`  Daisy Dev: ${dataDirDev} (${fs.existsSync(dataDirDev) ? "存在" : "不存在"})`);
-console.log(`  Daisy:     ${dataDirProd} (${fs.existsSync(dataDirProd) ? "存在" : "不存在"})`);
+const dataDirDev = path.join(home, "Library/Application Support/Milo Dev");
+const dataDirProd = path.join(home, "Library/Application Support/Milo");
+console.log(`  Milo Dev: ${dataDirDev} (${fs.existsSync(dataDirDev) ? "存在" : "不存在"})`);
+console.log(`  Milo:     ${dataDirProd} (${fs.existsSync(dataDirProd) ? "存在" : "不存在"})`);
 
-// 4. 打包后 app.asar 内是否有 daisy.env
-console.log("\n[4] 打包产物中的 daisy.env...");
-const appEnv = "/Applications/Daisy Dev.app/Contents/Resources/app.asar";
+// 4. 打包后 app.asar 内是否有 milo.env
+console.log("\n[4] 打包产物中的 milo.env...");
+const appEnv = "/Applications/Milo Dev.app/Contents/Resources/app.asar";
 if (fs.existsSync(appEnv)) {
   const { execSync } = require("child_process");
   try {
-    const out = execSync(`npx asar list "${appEnv}" 2>&1 | grep daisy.env`).toString();
+    const out = execSync(`npx asar list "${appEnv}" 2>&1 | grep milo.env`).toString();
     console.log("  app.asar 内:", out.trim() || "(无)");
   } catch (e) {
     console.log("  (asar 未安装或解析失败)");
   }
 }
 
-// 5. daisy.env 写入模拟（UPDATE_CONFIG 逻辑复现）
+// 5. milo.env 写入模拟（UPDATE_CONFIG 逻辑复现）
 console.log("\n[5] 模拟 UPDATE_CONFIG 增量写入...");
-const testWritePath = path.join("/tmp", "daisy.env.test");
+const testWritePath = path.join("/tmp", "milo.env.test");
 const original = {
   VOLCENGINE_APP_ID: "orig_appid",
   TRANSLATION_PROVIDER: "ai",  // 非管理 key，应该保留
   AI_TRANSLATION_API_KEY: "sk-oldkey",  // 非管理 key
   DEEPSEEK_API_KEY: "sk-old",
-  WAKE_WORD: "嘿 Daisy",
+  WAKE_WORD: "嘿 Milo",
 };
 fs.writeFileSync(testWritePath, Object.entries(original).map(([k,v])=>`${k}=${v}`).join("\n") + "\n");
 

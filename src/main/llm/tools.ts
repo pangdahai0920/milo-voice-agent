@@ -129,7 +129,7 @@ export const availableTools: ToolDefinition[] = [
     type: "function",
     function: {
       name: "quit_all_applications",
-      description: "关闭/退出所有正在运行的桌面应用程序。默认会自动排除 Finder、Terminal、iTerm、iTerm2 和 Daisy（本程序），绝对不会意外关闭终端或桌面系统。",
+      description: "关闭/退出所有正在运行的桌面应用程序。默认会自动排除 Finder、Terminal、iTerm、iTerm2 和 Milo（本程序），绝对不会意外关闭终端或桌面系统。",
       parameters: {
         type: "object",
         properties: {
@@ -794,7 +794,7 @@ export const availableTools: ToolDefinition[] = [
           operation: {
             type: "string",
             enum: ["create", "inspect", "query", "edit", "validate", "convert"],
-            description: "create=从零创建 .docx/.xlsx/.pptx；inspect=读取带格式的结构；query=按选择器查找；edit=对 target 执行原子批量编辑；validate=校验 OpenXML 文档；convert=优先用 OfficeCLI 导出 HTML/PNG/SVG/PDF，其他格式自动使用 Daisy 兼容转换兜底",
+            description: "create=从零创建 .docx/.xlsx/.pptx；inspect=读取带格式的结构；query=按选择器查找；edit=对 target 执行原子批量编辑；validate=校验 OpenXML 文档；convert=优先用 OfficeCLI 导出 HTML/PNG/SVG/PDF，其他格式自动使用 Milo 兼容转换兜底",
           },
           query: {
             type: "string",

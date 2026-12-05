@@ -50,7 +50,7 @@ for rawWindow in rawWindows {
     let alpha = alphaNumber.doubleValue
 
     // Normal application content windows are on layer 0. System overlays,
-    // menu extras and the desktop are not valid targets for Daisy vision.
+    // menu extras and the desktop are not valid targets for Milo vision.
     guard layer == 0, alpha > 0 else { continue }
     guard bounds.width >= 20, bounds.height >= 20 else { continue }
     guard !excludedWindowIDs.contains(windowID) else { continue }

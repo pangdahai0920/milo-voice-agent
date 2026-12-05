@@ -72,8 +72,8 @@ napi_value SelectTopmostWindow(napi_env env, napi_callback_info info) {
   napi_value result;
   napi_create_object(env, &result);
 
-  // This runs inside Daisy's Electron main process, so macOS evaluates screen
-  // capture access against com.daisy.dev instead of a separately launched helper.
+  // This runs inside Milo's Electron main process, so macOS evaluates screen
+  // capture access against com.milo.dev instead of a separately launched helper.
   const bool captureAuthorized = CGPreflightScreenCaptureAccess();
   SetNamedProperty(env, result, "authorized", MakeBoolean(env, captureAuthorized));
 
@@ -93,7 +93,7 @@ napi_value SelectTopmostWindow(napi_env env, napi_callback_info info) {
 
   if (captureAuthorized) {
     // Core Graphics returns this list in front-to-back z-order. Keep the first
-    // normal, visible, shareable application window that is not Daisy's orb.
+    // normal, visible, shareable application window that is not Milo's orb.
     for (NSDictionary* rawWindow in rawWindows) {
       NSNumber* windowNumber = rawWindow[(id)kCGWindowNumber];
       NSString* owner = rawWindow[(id)kCGWindowOwnerName];
@@ -156,7 +156,7 @@ napi_value SelectTopmostWindow(napi_env env, napi_callback_info info) {
 // Electron exposes an NSView* as BrowserWindow's macOS native handle.  Its
 // high-level workspace API does not opt a window into the newer Stage Manager
 // / other-app-fullscreen collection behavior, so apply that behavior directly
-// to the owning NSWindow for Daisy's non-interactive overlays.
+// to the owning NSWindow for Milo's non-interactive overlays.
 napi_value ConfigureOverlay(napi_env env, napi_callback_info info) {
   size_t argc = 1;
   napi_value argv[1];
@@ -281,4 +281,4 @@ napi_value Init(napi_env env, napi_value exports) {
 
 }  // namespace
 
-NAPI_MODULE(daisy_window_selector, Init)
+NAPI_MODULE(milo_window_selector, Init)

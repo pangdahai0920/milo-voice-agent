@@ -20,17 +20,14 @@ const SILENCE_END_MS = 2000;
 const SPEECH_START_MS = 0; // Trigger on first loud frame
 
 const WAKE_WORD_PATTERNS: RegExp[] = [
-  // 1. Chinese prefix + Chinese Daisy (e.g. 嘿黛西, 嘿代茜)
-  /[嘿嗨黑喂][,\s]*[呆戴代带袋大达][西茜希溪喜细]/,
-  
-  // 2. English prefix + English Daisy (e.g. hey daisy, hi daisy, hello daisy)
-  /\b(hey|hi|hello|okay|ok)[,\s]*(daisy|daysi|dayzi|deisy|deizy)\b/i,
-  
-  // 3. English prefix + Chinese Daisy (e.g. hey 黛西)
-  /\b(hey|hi|hello|okay|ok)[,\s]*[呆戴代带袋大达][西茜希溪喜细]/i,
-  
-  // 4. Chinese prefix + English Daisy (e.g. 嘿 daisy)
-  /[嘿嗨黑喂][,\s]*(daisy|daysi|dayzi|deisy|deizy)/i,
+  // 1. Chinese prefix + Milo (e.g. 嘿 Milo, 嘿米洛)
+  /[嘿嗨黑喂][,\s]*(milo|mailo|mylo|[米麦][洛罗落])/i,
+
+  // 2. English prefix + Milo (e.g. hey milo, hi milo, hello milo)
+  /\b(hey|hi|hello|okay|ok)[,\s]*(milo|mailo|mylo)\b/i,
+
+  // 3. Chinese prefix + Chinese Milo (e.g. 嘿米洛)
+  /[嘿嗨黑喂][,\s]*[米麦][洛罗落]/,
 ];
 type MonitorState = "idle" | "recording" | "paused";
 
@@ -159,7 +156,7 @@ export class WakeWordMonitor extends EventEmitter {
         "--no-timestamps",
         "-t", "4",
         "-np",
-        "--prompt", "Hey Daisy",
+        "--prompt", "Hey Milo",
         "-sns",
       ], {
         timeout: 10000,

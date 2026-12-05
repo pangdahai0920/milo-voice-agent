@@ -37,7 +37,7 @@ export interface DiriAPI {
   setAutoLaunch: (enabled: boolean) => Promise<void>;
 
   // Conversation history
-  getChatHistory: () => Promise<Array<{ sender: "user" | "daisy"; text: string; timestamp: number }>>;
+  getChatHistory: () => Promise<Array<{ sender: "user" | "milo"; text: string; timestamp: number }>>;
   clearChatHistory: () => Promise<void>;
 
   // App update
