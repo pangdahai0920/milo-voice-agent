@@ -21,7 +21,7 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm install
-      - run: npm run dist:win:x64
+      - run: npm run dist:win:x64 -- --publish never
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
